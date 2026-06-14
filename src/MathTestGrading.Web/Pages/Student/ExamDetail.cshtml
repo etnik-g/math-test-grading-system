@@ -1,0 +1,57 @@
+@page
+@model MathTestGrading.Web.Pages.Student.ExamDetailModel
+@{
+    ViewData["Title"] = "Exam Detail";
+}
+
+<h1>Exam Detail</h1>
+
+<p>
+    <a asp-page="/Student/Analytics" asp-route-studentId="@Model.StudentId">&larr; Back to my results</a>
+</p>
+
+@if (Model.Detail is null)
+{
+    <div class="alert alert-warning">Exam not found.</div>
+}
+else
+{
+    var detail = Model.Detail;
+    <p>
+        Exam #@detail.ExamNumber for student <strong>@detail.StudentId</strong>,
+        submitted @detail.SubmittedAtUtc.ToLocalDisplayString().
+    </p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Task #</th>
+                <th>Expression</th>
+                <th>Your Answer</th>
+                <th>Correct Answer</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in detail.Tasks)
+            {
+                <tr>
+                    <td>@task.TaskNumber</td>
+                    <td>@task.Expression</td>
+                    <td>@task.StudentAnswer</td>
+                    <td>@task.CorrectAnswer</td>
+                    <td>
+                        @if (task.IsCorrect)
+                        {
+                            <span class="badge bg-success">Correct</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Incorrect</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

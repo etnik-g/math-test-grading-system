@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\MathTestGrading.Application\MathTestGrading.Application.csproj" />
+    <ProjectReference Include="..\MathTestGrading.Domain\MathTestGrading.Domain.csproj" />
+    <ProjectReference Include="..\MathTestGrading.MathProcessor\MathTestGrading.MathProcessor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\docs\exam-schema.xsd" LogicalName="MathTestGrading.Infrastructure.Xml.exam-schema.xsd" />
+  </ItemGroup>
+
+</Project>

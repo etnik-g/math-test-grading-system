@@ -1,0 +1,72 @@
+@page
+@model MathTestGrading.Web.Pages.Teacher.UploadModel
+@{
+    ViewData["Title"] = "Upload Exams";
+}
+
+<h1>Upload Exams</h1>
+<p>
+    Upload a teacher's exam export XML file, or paste the XML directly below. It can contain one or many students,
+    each with one or more exams. Every task is graded automatically by independently evaluating its arithmetic
+    expression and comparing it to the student's answer.
+</p>
+
+<form method="post" enctype="multipart/form-data" class="mb-3">
+    <div class="mb-3">
+        <label asp-for="ExamFile" class="form-label">Exam XML file</label>
+        <input asp-for="ExamFile" type="file" accept=".xml" class="form-control" />
+    </div>
+
+    <div class="text-center text-muted my-2">— or —</div>
+
+    <div class="mb-3">
+        <label asp-for="ExamXml" class="form-label">Paste exam XML</label>
+        <textarea asp-for="ExamXml" class="form-control font-monospace" rows="8"
+                  placeholder="&lt;TeacherExport&gt;...&lt;/TeacherExport&gt;"></textarea>
+        <div class="form-text">If a file is also selected above, the file takes priority.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload &amp; Grade</button>
+</form>
+
+<p class="text-muted">
+    Sample files:
+    <a href="~/samples/mass-exam-upload.xml" download>mass-exam-upload.xml</a> (multiple students) and
+    <a href="~/samples/single-student-exam.xml" download>single-student-exam.xml</a> (single student).
+</p>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (Model.Result is not null)
+{
+    var result = Model.Result;
+    <div class="alert alert-success">
+        <h5>Upload complete</h5>
+        <ul class="mb-0">
+            <li>Teacher: <strong>@result.TeacherId</strong></li>
+            <li>Students processed: <strong>@result.StudentsProcessed</strong></li>
+            <li>Exams created: <strong>@result.ExamsCreated</strong></li>
+            <li>Tasks graded: <strong>@result.TotalTasks</strong> (@result.CorrectCount correct / @result.IncorrectCount incorrect)</li>
+        </ul>
+    </div>
+
+    @if (result.Warnings.Count > 0)
+    {
+        <div class="alert alert-warning">
+            <h5>Warnings</h5>
+            <ul class="mb-0">
+                @foreach (var warning in result.Warnings)
+                {
+                    <li>@warning</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <p>
+        <a asp-page="/Student/Analytics" class="btn btn-outline-primary">View student results</a>
+    </p>
+}

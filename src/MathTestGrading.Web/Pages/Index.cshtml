@@ -1,0 +1,38 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Math Test Grading System</h1>
+    <p class="lead">Upload student exams as XML and let the system grade every task automatically.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">For Teachers</h5>
+                <p class="card-text">Upload an exam export XML file (one or many students) and get instant grading results.</p>
+                <a class="btn btn-primary" asp-page="/Teacher/Upload">Upload Exams</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">For Students</h5>
+                <p class="card-text">Look up your exam history and see which tasks you got right and wrong.</p>
+                <a class="btn btn-primary" asp-page="/Student/Analytics">View My Results</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <p>Third-party integrations can use the <a href="/swagger">REST API (Swagger)</a>.</p>
+    <p class="text-muted">
+        Demo data is seeded automatically: Teacher <code>11111</code> with students <code>00001</code>, <code>00002</code> and <code>00003</code>.
+    </p>
+</div>

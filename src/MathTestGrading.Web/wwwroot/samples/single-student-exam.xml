@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TeacherExport>
+  <Teacher Id="11111">
+    <Students>
+      <Student Id="00001">
+        <Exam Id="2">
+          <Task Id="1">2+3*4 = 14</Task>
+          <Task Id="2">(2+3)*4 = 20</Task>
+          <Task Id="3">10/4 = 2</Task>
+          <Task Id="4">2+3/6-4 = -1.5</Task>
+          <Task Id="5">6*2+3-4 = 11</Task>
+        </Exam>
+      </Student>
+    </Students>
+  </Teacher>
+</TeacherExport>

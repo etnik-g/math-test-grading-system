@@ -1,0 +1,61 @@
+@page
+@model MathTestGrading.Web.Pages.Student.AnalyticsModel
+@{
+    ViewData["Title"] = "My Results";
+}
+
+<h1>My Results</h1>
+<p>Enter your Student ID to view your exam history.</p>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <label for="StudentId" class="visually-hidden">Student ID</label>
+        <input type="text" id="StudentId" name="StudentId" value="@Model.StudentId" class="form-control" placeholder="Student ID, e.g. 00001" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">View Results</button>
+    </div>
+</form>
+
+@if (Model.StudentNotFound)
+{
+    <div class="alert alert-warning">No student found with ID '@Model.StudentId'.</div>
+}
+
+@if (Model.Summary is not null)
+{
+    <h2>Exams for @(Model.Summary.StudentName ?? Model.Summary.StudentId)</h2>
+
+    @if (Model.Summary.Exams.Count == 0)
+    {
+        <p>No exams have been submitted yet.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Exam #</th>
+                    <th>Submitted</th>
+                    <th>Score</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var exam in Model.Summary.Exams)
+                {
+                    <tr>
+                        <td>@exam.ExamNumber</td>
+                        <td>@exam.SubmittedAtUtc.ToLocalDisplayString()</td>
+                        <td>@exam.CorrectCount / @exam.TotalTasks</td>
+                        <td>
+                            <a asp-page="/Student/ExamDetail" asp-route-examId="@exam.ExamId" asp-route-studentId="@Model.StudentId" class="btn btn-sm btn-outline-primary">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

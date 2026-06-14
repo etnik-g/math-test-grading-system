@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MathTestGrading.Application/MathTestGrading.Application.csproj" />
+    <Project Path="src/MathTestGrading.Domain/MathTestGrading.Domain.csproj" />
+    <Project Path="src/MathTestGrading.Infrastructure/MathTestGrading.Infrastructure.csproj" />
+    <Project Path="src/MathTestGrading.MathProcessor/MathTestGrading.MathProcessor.csproj" />
+    <Project Path="src/MathTestGrading.Web/MathTestGrading.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MathTestGrading.Application.Tests/MathTestGrading.Application.Tests.csproj" />
+    <Project Path="tests/MathTestGrading.MathProcessor.Tests/MathTestGrading.MathProcessor.Tests.csproj" />
+    <Project Path="tests/MathTestGrading.Web.Tests/MathTestGrading.Web.Tests.csproj" />
+  </Folder>
+</Solution>
